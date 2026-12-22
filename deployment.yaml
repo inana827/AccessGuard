@@ -1,0 +1,23 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: accessguard
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: accessguard
+  template:
+    metadata:
+      labels:
+        app: accessguard
+    spec:
+      containers:
+        - name: accessguard
+          image: accessguard:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: accessguard-secrets
