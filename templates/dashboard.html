@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h2>My Dashboard</h2>
+
+<p>Welcome, {{ username }}.</p>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+<h3>My Private Note</h3>
+
+<form method="POST" action="{{ url_for('dashboard') }}">
+    {% if config.CSRF_ENABLED %}
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% endif %}
+
+    <textarea
+        name="private_note"
+        maxlength="500"
+        rows="5"
+        placeholder="Write your private note"
+    >{{ note }}</textarea>
+
+    <button type="submit">Save Note</button>
+</form>
+
+<hr>
+
+<p>
+    <a href="{{ url_for('admin') }}">Admin Page</a>
+</p>
+
+<form method="POST" action="{{ url_for('logout') }}">
+    {% if config.CSRF_ENABLED %}
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% endif %}
+    <button type="submit">Logout</button>
+</form>
+{% endblock %}

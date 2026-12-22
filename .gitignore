@@ -1,0 +1,20 @@
+# Environment variables and secrets
+.env
+
+# Python environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Git
+.git/
+
+# IDE files
+.vscode/
+.idea/

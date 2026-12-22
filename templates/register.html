@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Create an Account</h2>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST" action="{{ url_for('register') }}">
+    {% if config.CSRF_ENABLED %}
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% endif %}
+
+    <label for="username">Username</label>
+    <input
+        type="text"
+        id="username"
+        name="username"
+        required
+        minlength="3"
+        maxlength="20"
+        pattern="[A-Za-z0-9_]+"
+    >
+
+    <label for="password">Password</label>
+    <input
+        type="password"
+        id="password"
+        name="password"
+        required
+        minlength="8"
+        maxlength="64"
+    >
+
+    <p>8–64 characters with an uppercase letter, a lowercase letter, a number and a symbol. Do not include your username.</p>
+
+    <button type="submit">Register</button>
+</form>
+
+<p>Already have an account?
+    <a href="{{ url_for('login') }}">Login here</a>
+</p>
+{% endblock %}

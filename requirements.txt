@@ -1,0 +1,6 @@
+Flask
+Flask-WTF
+Flask-Limiter
+python-dotenv
+cryptography
+pytest
