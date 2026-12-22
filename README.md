@@ -13,7 +13,9 @@ A local Flask web application demonstrating common web application security cont
 - User-specific data access.
 - Server-side input validation.
 - Parameterized SQL queries.
-- Security headers and safe error handling.
+- Security headers (including CSP) and safe error handling.
+- Change password, delete note, and admin user deletion.
+- `/healthz` endpoint for health checks.
 
 ## 2. Technologies Used
 
@@ -91,7 +93,7 @@ Run the automated test suite:
 python -m pytest -v
 ```
 
-The project test suite contains eight tests covering registration, password hashing, input validation, RBAC, CSRF, rate limiting, and private note encryption and isolation.
+`tests/test_security.py` contains nine tests for the core security controls. `tests/test_features.py` covers the password change, note deletion, user deletion, rate limiting, headers and health check.
 
 ## 8. Security Demonstrations
 
@@ -104,6 +106,24 @@ The following configuration settings allow the three additional security concept
 | `RATE_LIMIT_ENABLED` | Login Rate Limiting |
 
 Keep all three settings set to `true` during normal application use.
+
+## Docker and Kubernetes
+
+```bash
+docker build -t accessguard:v2 .
+docker run --env-file .env -p 5000:5000 accessguard:v2
+kubectl create secret generic accessguard-secrets --from-env-file=.env
+kubectl apply -f deployment.yaml -f service.yaml
+kubectl port-forward service/accessguard-service 5000:5000
+```
+
+Load `accessguard:v2` into your cluster first (for example `minikube image load accessguard:v2`). Data is lost when the pod is replaced.
+
+## Configuration notes
+
+- The admin account is created only if `ADMIN_PASSWORD` is set. Change the example value.
+- Without `SECRET_KEY`, a random one is used and sessions end on restart.
+- Set `SESSION_COOKIE_SECURE=true` when serving over HTTPS.
 
 ## 9. Project Structure
 
@@ -122,11 +142,17 @@ AccessGuard/
 │   ├── register.html
 │   ├── dashboard.html
 │   ├── admin.html
+│   ├── password.html
 │   └── error.html
+├── static/
+│   └── style.css
 └── tests/
-    └── test_security.py
+    ├── test_security.py
+    ├── test_features.py
 ```
 
 ## 10. Scope and Limitations
+
+SQLite and in-memory rate limiting mean the app runs as one replica with one worker. Changing a password does not sign out other sessions.
 
 AccessGuard is an educational prototype designed for localhost testing with fictional data. It is not intended for production deployment. Production use would require additional security configuration and infrastructure.

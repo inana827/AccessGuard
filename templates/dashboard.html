@@ -1,42 +1,11 @@
-
-{% extends "base.html" %}
-
+{% extends "base.html" %}{% from "base.html" import csrf %}
+{% block title %}My note{% endblock %}
 {% block content %}
-<h2>My Dashboard</h2>
-
+<h1>My Dashboard</h1>
 <p>Welcome, {{ username }}.</p>
-
-{% if error %}
-    <p class="error">{{ error }}</p>
-{% endif %}
-
-<h3>My Private Note</h3>
-
-<form method="POST" action="{{ url_for('dashboard') }}">
-    {% if config.CSRF_ENABLED %}
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    {% endif %}
-
-    <textarea
-        name="private_note"
-        maxlength="500"
-        rows="5"
-        placeholder="Write your private note"
-    >{{ note }}</textarea>
-
-    <button type="submit">Save Note</button>
+<form method="post" class="card">{{ csrf() }}
+<label>Private note, encrypted when stored <textarea name="private_note" maxlength="500" rows="7" placeholder="Write your private note">{{ note }}</textarea></label>
+<button>Save note</button>
 </form>
-
-<hr>
-
-<p>
-    <a href="{{ url_for('admin') }}">Admin Page</a>
-</p>
-
-<form method="POST" action="{{ url_for('logout') }}">
-    {% if config.CSRF_ENABLED %}
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    {% endif %}
-    <button type="submit">Logout</button>
-</form>
+{% if note %}<form method="post" action="{{ url_for('delete_note') }}">{{ csrf() }}<button class="danger">Delete note</button></form>{% endif %}
 {% endblock %}
