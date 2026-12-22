@@ -5,6 +5,7 @@
 <p>Welcome, {{ username }}.</p>
 <form method="post" class="card">{{ csrf() }}
 <label>Private note, encrypted when stored <textarea name="private_note" maxlength="500" rows="7" placeholder="Write your private note">{{ note }}</textarea></label>
+<p>Maximum 500 characters.</p>
 <button>Save note</button>
 </form>
 {% if note %}<form method="post" action="{{ url_for('delete_note') }}">{{ csrf() }}<button class="danger">Delete note</button></form>{% endif %}
