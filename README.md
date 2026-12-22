@@ -1,158 +1,121 @@
+
 # AccessGuard
 
-A local Flask web application demonstrating common web application security controls.
+A local Flask web application demonstrating common web application security controls and DevOps practices.
 
 ## 1. Project Features
 
-- User registration and login.
-- Password hashing.
-- Role-Based Access Control (RBAC).
-- Cross-Site Request Forgery (CSRF) protection.
-- Login rate limiting.
-- Encrypted private notes.
-- User-specific data access.
-- Server-side input validation.
-- Parameterized SQL queries.
-- Security headers (including CSP) and safe error handling.
-- Change password, delete note, and admin user deletion.
-- `/healthz` endpoint for health checks.
 
 ## 2. Technologies Used
 
-- Python
-- Flask
-- Jinja
-- SQLite
-- Flask-WTF
-- Flask-Limiter
+- Python and Flask
+- Jinja and SQLite
+- Flask-WTF and Flask-Limiter
 - Cryptography (Fernet)
 - pytest
+- Git and GitHub
+- GitHub Actions
+- Docker
+- Kubernetes
 
 ## 3. Requirements
 
-- Python 3.10 or newer.
-- pip package manager.
+- Python 3.10 or newer
+- pip
+- Docker Desktop
+- kubectl
 
 ## 4. Installation
 
-Open a terminal inside the AccessGuard project folder and install the required packages:
+Install the dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## 5. Environment Configuration
+Create your local `.env` file using `.env.example` and configure the required environment variables.
 
-Create a copy of `.env.example` and name it `.env`.
-
-Generate a secret key:
-
-```bash
-python -c "import secrets; print(secrets.token_hex(32))"
-```
-
-Generate a Fernet encryption key:
-
-```bash
-python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
-```
-
-Add the generated values to `.env`.
-
-Configure the security settings:
-
-```env
-RBAC_ENABLED=true
-CSRF_ENABLED=true
-RATE_LIMIT_ENABLED=true
-```
-
-Do not share or submit your real `.env` file.
-
-## 6. Running the Application
-
-Start the application:
+Run the application:
 
 ```bash
 python app.py
 ```
 
-Open the following address in your browser:
+Open `http://127.0.0.1:5000`.
 
-```text
-http://127.0.0.1:5000
-```
+## 5. Testing
 
-Register a normal user account or log in using the configured administrator credentials.
-
-## 7. Running Security Tests
-
-Run the automated test suite:
+Run the automated tests:
 
 ```bash
 python -m pytest -v
 ```
 
-`tests/test_security.py` contains nine tests for the core security controls. `tests/test_features.py` covers the password change, note deletion, user deletion, rate limiting, headers and health check.
+## 6. Git and GitHub
 
-## 8. Security Demonstrations
+The project uses Git and GitHub for version control and collaboration.
 
-The following configuration settings allow the three additional security concepts to be tested:
+Changes are developed on branches and submitted through pull requests for review before merging into `main`.
 
-| Setting | Security concept |
-|---|---|
-| `RBAC_ENABLED` | Role-Based Access Control |
-| `CSRF_ENABLED` | CSRF Protection |
-| `RATE_LIMIT_ENABLED` | Login Rate Limiting |
+## 7. GitHub Actions
 
-Keep all three settings set to `true` during normal application use.
+GitHub Actions runs the automated tests when code is pushed or a pull request is created.
 
-## Docker and Kubernetes
+The workflow installs the dependencies and executes pytest. The Flask secret key is stored in GitHub repository secrets.
+
+## 8. Docker
+
+Build the image:
 
 ```bash
-docker build -t accessguard:v2 .
-docker run --env-file .env -p 5000:5000 accessguard:v2
+docker build -t myapp:v1 .
+```
+
+Run the container:
+
+```bash
+docker run -p 5000:5000 --env-file .env myapp:v1
+```
+
+Open `http://127.0.0.1:5000`.
+
+Check that the image does not contain `.env`:
+
+```bash
+docker run --rm myapp:v1 ls -a
+```
+
+## 9. Kubernetes
+
+Create the Kubernetes secret from your local environment file:
+
+```bash
 kubectl create secret generic accessguard-secrets --from-env-file=.env
-kubectl apply -f deployment.yaml -f service.yaml
-kubectl port-forward service/accessguard-service 5000:5000
 ```
 
-Load `accessguard:v2` into your cluster first (for example `minikube image load accessguard:v2`). Data is lost when the pod is replaced.
+Apply the deployment and service:
 
-## Configuration notes
-
-- The admin account is created only if `ADMIN_PASSWORD` is set. Change the example value.
-- Without `SECRET_KEY`, a random one is used and sessions end on restart.
-- Set `SESSION_COOKIE_SECURE=true` when serving over HTTPS.
-
-## 9. Project Structure
-
-```text
-AccessGuard/
-├── app.py
-├── database.py
-├── requirements.txt
-├── .env.example
-├── README.md
-├── docs/
-│   └── threat_model.md
-├── templates/
-│   ├── base.html
-│   ├── login.html
-│   ├── register.html
-│   ├── dashboard.html
-│   ├── admin.html
-│   ├── password.html
-│   └── error.html
-├── static/
-│   └── style.css
-└── tests/
-    ├── test_security.py
-    ├── test_features.py
+```bash
+kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
 ```
 
-## 10. Scope and Limitations
+Check the Pods:
 
-SQLite and in-memory rate limiting mean the app runs as one replica with one worker. Changing a password does not sign out other sessions.
+```bash
+kubectl get pods
+```
 
-AccessGuard is an educational prototype designed for localhost testing with fictional data. It is not intended for production deployment. Production use would require additional security configuration and infrastructure.
+
+
+Access the application:
+
+```bash
+kubectl port-forward service/accessguard-service 8080:5000
+```
+
+Open `http://127.0.0.1:8080`.
+
+## 10. Repository
+
+

@@ -14,7 +14,6 @@ spec:
     spec:
       containers:
         - name: accessguard
-          image: accessguard:v2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
