@@ -1,4 +1,3 @@
-
 # AccessGuard Threat Model
 
 ## 1. Application Overview
@@ -51,6 +50,10 @@ Risk score = Likelihood × Impact. Low = 1, Medium = 2, and High = 3.
 - Generic error pages avoid exposing internal application details.
 - Security-related events are logged without recording passwords.
 - User-specific queries prevent users from accessing other users' notes.
+
+- A Content Security Policy limits the page to its own resources.
+- Changing a password requires the current one and is rate limited.
+- Deleting users is restricted to administrators, even when RBAC is disabled for demonstration.
 
 ## 5. Scope and Limitations
 

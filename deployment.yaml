@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: accessguard
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: accessguard
@@ -14,10 +14,14 @@ spec:
     spec:
       containers:
         - name: accessguard
-          image: myapp:v1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
           envFrom:
             - secretRef:
                 name: accessguard-secrets
+          readinessProbe:
+            httpGet: {path: /healthz, port: 5000}
+          livenessProbe:
+            httpGet: {path: /healthz, port: 5000}
+            initialDelaySeconds: 10

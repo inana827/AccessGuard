@@ -5,16 +5,6 @@ A local Flask web application demonstrating common web application security cont
 
 ## 1. Project Features
 
-- User registration and login
-- Password hashing
-- Role-Based Access Control (RBAC)
-- CSRF protection
-- Login rate limiting
-- Encrypted private notes
-- User-specific data access
-- Server-side input validation
-- Parameterized SQL queries
-- Security headers and safe error handling
 
 ## 2. Technologies Used
 
@@ -116,11 +106,7 @@ Check the Pods:
 kubectl get pods
 ```
 
-Check the Service:
 
-```bash
-kubectl get services
-```
 
 Access the application:
 
@@ -132,4 +118,4 @@ Open `http://127.0.0.1:8080`.
 
 ## 10. Repository
 
-GitHub: https://github.com/inana827/AccessGuard
+
