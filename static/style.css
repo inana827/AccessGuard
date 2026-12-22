@@ -21,3 +21,4 @@ button{font:inherit;font-weight:700;padding:.6rem 1.2rem;border:0;border-radius:
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line)}
+button:hover{filter:brightness(1.1)}
